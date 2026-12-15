@@ -47,3 +47,10 @@ pace falls behind (elapsed >50k slots and <12 coins traded, or >75k and
 Deterministic: pure function of the hello/batch/orders/slot stream; no
 clock, randomness, network, or files. `vendor/makefun-bot.ts` is the kit
 SDK shim, vendored unchanged.
+
+Kit stress (`grade-local --stress 20`, block surrogates splicing other
+coins' flow): median −1.13 SOL, p10 −2.80, p90 −0.24, 18 of 20 copies lost
+money, dev score above all 20. That is the honest caveat: much of the dev
+PnL leans on these particular coins' continuations, which block splicing
+destroys by construction. The final window is real flow, not a surrogate,
+but expect far less than the dev number.
